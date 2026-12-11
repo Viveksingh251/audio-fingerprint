@@ -1,0 +1,75 @@
+{
+  "description": "Known answers for the afshazam demo package.",
+  "settings_note": "Valid for the default 'balanced' quality preset; re-generate after changing DSP settings.",
+  "seed": 20240601,
+  "library": [
+    "library/crystal_waltz.wav",
+    "library/midnight_drive.wav",
+    "library/sunset_boulevard.wav"
+  ],
+  "queries": [
+    {
+      "file": "queries/q_crystal_waltz_clean.wav",
+      "expected_song": "crystal_waltz",
+      "source_offset_seconds": 1.0,
+      "duration_seconds": 4.0,
+      "noise_amplitude": 0.0,
+      "gain": 1.0,
+      "note": "clean 4s excerpt @1.0s"
+    },
+    {
+      "file": "queries/q_midnight_drive_clean.wav",
+      "expected_song": "midnight_drive",
+      "source_offset_seconds": 2.0,
+      "duration_seconds": 4.0,
+      "noise_amplitude": 0.0,
+      "gain": 1.0,
+      "note": "clean 4s excerpt @2.0s"
+    },
+    {
+      "file": "queries/q_sunset_boulevard_clean.wav",
+      "expected_song": "sunset_boulevard",
+      "source_offset_seconds": 0.5,
+      "duration_seconds": 4.0,
+      "noise_amplitude": 0.0,
+      "gain": 1.0,
+      "note": "clean 4s excerpt @0.5s"
+    },
+    {
+      "file": "queries/q_midnight_drive_noisy.wav",
+      "expected_song": "midnight_drive",
+      "source_offset_seconds": 1.0,
+      "duration_seconds": 6.0,
+      "noise_amplitude": 0.04,
+      "gain": 0.7,
+      "note": "40% gain + noise @0.04"
+    },
+    {
+      "file": "queries/q_crystal_waltz_noisy.wav",
+      "expected_song": "crystal_waltz",
+      "source_offset_seconds": 0.0,
+      "duration_seconds": 5.0,
+      "noise_amplitude": 0.03,
+      "gain": 1.0,
+      "note": "noise @0.03"
+    },
+    {
+      "file": "queries/q_sunset_boulevard_quiet.wav",
+      "expected_song": "sunset_boulevard",
+      "source_offset_seconds": 1.5,
+      "duration_seconds": 4.0,
+      "noise_amplitude": 0.0,
+      "gain": 0.25,
+      "note": "gain 0.25, no noise"
+    },
+    {
+      "file": "queries/q_unknown_noise.wav",
+      "expected_song": null,
+      "source_offset_seconds": null,
+      "duration_seconds": 3.0,
+      "noise_amplitude": 0.0,
+      "gain": 1.0,
+      "note": "pure noise, no match"
+    }
+  ]
+}

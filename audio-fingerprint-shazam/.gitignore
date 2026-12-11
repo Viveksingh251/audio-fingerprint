@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Env & data
+.env
+data/*.db
+data/index/*
+data/queries/*
+!data/index/.gitkeep
+!data/queries/.gitkeep
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+tests/.debug_dumps/
+debug_dumps/
+
+# Editors
+.vscode/
+.idea/

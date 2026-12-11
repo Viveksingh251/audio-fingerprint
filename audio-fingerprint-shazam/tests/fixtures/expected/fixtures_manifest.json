@@ -1,0 +1,13 @@
+sine_440_2s.wav: 44100 samples @ 22050 Hz
+sine_1000_2s.wav: 44100 samples @ 22050 Hz
+tone_mix_3s.wav: 66150 samples @ 22050 Hz
+chirp_2s.wav: 44100 samples @ 22050 Hz
+song_structured_6s.wav: 132300 samples @ 22050 Hz
+song_noisy_6s.wav: 132300 samples @ 22050 Hz
+white_noise_2s.wav: 44100 samples @ 22050 Hz
+pink_noise_2s.wav: 44100 samples @ 22050 Hz
+silence_1s.wav: 22050 samples @ 22050 Hz
+near_silence_1s.wav: 22050 samples @ 22050 Hz
+very_short_0p5s.wav: 11025 samples @ 22050 Hz
+very_short_1s.wav: 22050 samples @ 22050 Hz
+very_short_3s.wav: 66150 samples @ 22050 Hz

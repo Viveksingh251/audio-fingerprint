@@ -1,0 +1,14 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "dependencies": {
+        "node-win-x64": "24",
+      },
+    },
+  },
+  "packages": {
+    "node-win-x64": ["node-win-x64@24.23.0", "", { "os": "win32", "cpu": "x64", "bin": { "node": "bin/node.exe" } }, "sha512-XvtON1naumAOLoJkgvvQoBjdYdnqBMubeP+KxQoSjLH+ax6mDEAbRlx1+Eb4wa3nXiFuO2RZtB8qk2R09AVIpw=="],
+  }
+}

@@ -1,0 +1,25 @@
+▲ Next.js 16.5.1 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://172.18.0.1:3000
+✓ Ready in 3.9s
+✓ Running next.config.ts took 756ms
+
+○ Compiling /page ...
+ GET / 200 in 823ms (next.js: 584ms, application-code: 238ms)
+○ Compiling /history/page ...
+ GET /history 200 in 351ms (next.js: 117ms, application-code: 234ms)
+ GET / 200 in 134ms (next.js: 18ms, application-code: 116ms)
+ GET / 200 in 149ms (next.js: 1.7ms, application-code: 147ms)
+▲ Next.js 16.5.1 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://172.18.0.1:3000
+✓ Ready in 656ms
+✓ Running next.config.ts took 87ms
+
+○ Compiling /page ...
+ GET / 200 in 856ms (next.js: 304ms, application-code: 552ms)
+ GET /history 200 in 250ms (next.js: 180ms, application-code: 70ms)
+ GET / 200 in 25ms (next.js: 8ms, application-code: 18ms)
+ GET /history 200 in 19ms (next.js: 2ms, application-code: 17ms)
+ GET / 200 in 17ms (next.js: 1.7ms, application-code: 15ms)
+ GET /?demo=1 200 in 1495ms (next.js: 12ms, application-code: 1483ms)

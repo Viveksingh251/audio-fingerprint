@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-fingerprint-shazam"
+version = "0.1.0"
+description = "Shazam-like music recognition via spectrogram-peak fingerprinting."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Vivek Singh" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "librosa>=0.10",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg2-binary>=2.9; platform_system != 'Windows'",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "click>=8.1",
+    "rich>=13.7",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+db = ["sqlmodel>=0.0.19"]
+cache = ["redis>=5.0"]
+demo = ["streamlit>=1.35"]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+afshazam = "afshazam.cli.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI's dependency-injection idiom passes Depends()/File()/Form() as defaults;
+# health/cache handlers intentionally catch broad Exception to degrade gracefully.
+"src/afshazam/api/routes.py" = ["B008", "BLE001"]
+"src/afshazam/database/cache.py" = ["BLE001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "unit: fast, isolated tests of a single module",
+    "integration: multi-stage pipeline tests",
+    "e2e: full indexing + recognition round trips",
+    "api: exercises the FastAPI app through TestClient",
+    "slow: long-running tests, skipped in quick runs (addopts: -m 'not slow')",
+    "gpu: requires optional GPU acceleration, skipped on CPU-only machines",
+    "performance: timing/memory benchmarks (run explicitly via 'make test-perf')",
+    "noise: robustness tests under additive noise or distortion",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:librosa.*",
+]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

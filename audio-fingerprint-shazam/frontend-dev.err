@@ -1,0 +1,105 @@
+$ next dev --webpack
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <SegmentViewNode type="page" pagePath="page.tsx">
+      <SegmentTrieNode>
+      <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+        <Home params={Promise} searchParams={Promise}>
+          <main className="mx-auto w-...">
+            <SuccessBurst>
+            <header>
+            <motion.section>
+            <AnimatePresence>
+            <section>
+            <AchievementToast>
+            <DemoReveal>
+            <ToastHost>
+            <Onboarding>
+              <AnimatePresence>
+                <PresenceChild isPresent={true} initial={undefined} custom={undefined} presenceAffectsLayout={true} ...>
+                  <PopChild pop={false} isPresent={true} anchorX="left" anchorY="top" root={undefined} popNode={{...}}>
+                    <PopChildMeasure isPresent={true} getElement={function getElement} sizeRef={{...}} pop={false}>
+                      <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} ...>
++                       <div
++                         className="onboarding-backdrop fixed inset-0 z-[90] flex items-center justify-center p-6"
++                         style={{opacity:0.001}}
++                         ref={function useMotionRef.useCallback}
++                       >
+-                       <footer className="mt-16 flex flex-col items-center gap-1 text-center text-xs text-slate-600">
+            ...
+    ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at div (<anonymous>)
+    at Onboarding (components\onboarding.tsx:158:7)
+    at Home (app\page.tsx:1021:7)
+  156 |   return (
+  157 |     <AnimatePresence>
+> 158 |       <motion.div
+      |       ^
+  159 |         initial={{ opacity: 0 }}
+  160 |         animate={{ opacity: 1 }}
+  161 |         exit={{ opacity: 0 }}
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <SegmentViewNode type="page" pagePath="page.tsx">
+      <SegmentTrieNode>
+      <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+        <Home params={Promise} searchParams={Promise}>
+          <main className="mx-auto w-...">
+            <SuccessBurst>
+            <header>
+            <motion.section>
+            <AnimatePresence>
+            <section>
+            <AchievementToast>
+            <DemoReveal>
+            <ToastHost>
+            <Onboarding>
+              <AnimatePresence>
+                <PresenceChild isPresent={true} initial={undefined} custom={undefined} presenceAffectsLayout={true} ...>
+                  <PopChild pop={false} isPresent={true} anchorX="left" anchorY="top" root={undefined} popNode={{...}}>
+                    <PopChildMeasure isPresent={true} getElement={function getElement} sizeRef={{...}} pop={false}>
+                      <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} ...>
++                       <div
++                         className="onboarding-backdrop fixed inset-0 z-[90] flex items-center justify-center p-6"
++                         style={{opacity:0.001}}
++                         ref={function useMotionRef.useCallback}
++                       >
+-                       <footer className="mt-16 flex flex-col items-center gap-1 text-center text-xs text-slate-600">
+            ...
+    ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at div (<anonymous>)
+    at Onboarding (components\onboarding.tsx:158:7)
+    at Home (app\page.tsx:1021:7)
+  156 |   return (
+  157 |     <AnimatePresence>
+> 158 |       <motion.div
+      |       ^
+  159 |         initial={{ opacity: 0 }}
+  160 |         animate={{ opacity: 1 }}
+  161 |         exit={{ opacity: 0 }}
