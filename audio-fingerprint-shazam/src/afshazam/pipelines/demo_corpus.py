@@ -20,6 +20,7 @@ import numpy as np
 from ..audio.synth import write_wav
 from ..config import get_settings
 
+
 class DemoSongSpec(TypedDict):
     root: float
     bpm: int
